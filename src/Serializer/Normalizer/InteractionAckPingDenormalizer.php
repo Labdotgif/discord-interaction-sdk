@@ -9,12 +9,12 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class InteractionAckPingDenormalizer implements DenormalizerInterface
 {
-    public function denormalize($data, string $type, ?string $format = null, array $context = []): mixed
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         return new AckPingInteractionDiscordEvent($data);
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return
             DiscordEventInterface::class === $type
@@ -22,5 +22,12 @@ class InteractionAckPingDenormalizer implements DenormalizerInterface
             && isset($data['type'])
             && InteractionType::PING === $data['type']
             && isset($data['token']);
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DiscordEventInterface::class => false,
+        ];
     }
 }

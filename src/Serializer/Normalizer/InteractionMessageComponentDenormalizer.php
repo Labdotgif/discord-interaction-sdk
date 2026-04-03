@@ -10,7 +10,7 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class InteractionMessageComponentDenormalizer implements DenormalizerInterface
 {
-    public function denormalize($data, string $type, ?string $format = null, array $context = []): MessageComponentInteractionDiscordEvent
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         return new MessageComponentInteractionDiscordEvent(
             DiscordComponentTypeEnum::from($data['data']['component_type']),
@@ -19,7 +19,7 @@ class InteractionMessageComponentDenormalizer implements DenormalizerInterface
         );
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return
             DiscordEventInterface::class === $type
@@ -27,5 +27,12 @@ class InteractionMessageComponentDenormalizer implements DenormalizerInterface
             && isset($data['type'])
             && !empty($data['data']['custom_id'])
             && InteractionType::MESSAGE_COMPONENT === $data['type'];
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DiscordEventInterface::class => false,
+        ];
     }
 }

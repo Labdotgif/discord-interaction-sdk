@@ -9,17 +9,24 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class InteractionSlashCommandDenormalizer implements DenormalizerInterface
 {
-    public function denormalize($data, string $type, ?string $format = null, array $context = []): SlashCommandInteractionDiscordEvent
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         return new SlashCommandInteractionDiscordEvent($data['data']['name'], $data);
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return
             DiscordEventInterface::class === $type
             && 'json' === $format
             && isset($data['type'])
             && InteractionType::APPLICATION_COMMAND === $data['type'];
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DiscordEventInterface::class => false,
+        ];
     }
 }
