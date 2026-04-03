@@ -31,7 +31,7 @@ class DiscordSlashCommandSyncCommand extends Command
         parent::__construct();
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $style = new SymfonyStyle($input, $output);
         $style->title('Discord - Slash Command - Sync');
