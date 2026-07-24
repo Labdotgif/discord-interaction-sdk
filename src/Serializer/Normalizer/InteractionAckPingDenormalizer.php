@@ -11,7 +11,7 @@ class InteractionAckPingDenormalizer implements DenormalizerInterface
 {
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        return new AckPingInteractionDiscordEvent($data);
+        return new AckPingInteractionDiscordEvent();
     }
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool

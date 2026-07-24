@@ -6,11 +6,6 @@ use Labdotgif\DiscordInteraction\Event\ResponseAwareDiscordEvent;
 
 class AckPingInteractionDiscordEvent extends ResponseAwareDiscordEvent
 {
-    public function __construct(
-        private readonly array $raw
-    ) {
-    }
-
     public function getSignatureFingerprint(): ?string
     {
         return $this->request->headers->get('X_SIGNATURE_ED25519');
@@ -23,7 +18,7 @@ class AckPingInteractionDiscordEvent extends ResponseAwareDiscordEvent
 
     public function getBody(): string
     {
-        return json_encode($this->raw);
+        return $this->request->getContent();
     }
 
     public static function getEventName(): string
